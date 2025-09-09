@@ -14,7 +14,12 @@ class Aplicacao {
         Calculo calcY = new Calculo();
 
         System.out.println("Insira as medidas do triângulo X:");
-        calcX.definirLados(sc.nextDouble(), sc.nextDouble(), sc.nextDouble());
+        try {
+            calcX.definirLados(sc.nextDouble(), sc.nextDouble(), sc.nextDouble());
+        } catch (IllegalArgumentException e) {
+            System.out.println("Erro: " + e.getMessage());
+            return; // encerra execução
+        }
 
         System.out.println("Insira as medidas do triângulo Y:");
         calcY.definirLados(sc.nextDouble(), sc.nextDouble(), sc.nextDouble());
